@@ -120,20 +120,17 @@
   }
 }
 
-/* Mobile optimizations */
 @layer utilities {
   .touch-manipulation {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
   
-  /* Prevent scrolling */
   html {
     overflow: hidden;
     height: 100%;
   }
   
-  /* Better text rendering on mobile */
   body {
     overflow: hidden;
     height: 100%;
@@ -142,7 +139,6 @@
     text-rendering: optimizeLegibility;
   }
   
-  /* Prevent text size adjustment on iOS */
   @media screen and (max-width: 768px) {
     input,
     textarea,

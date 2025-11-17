@@ -28,7 +28,6 @@ const socialLinks = [
 export function SocialHeader() {
   return (
     <div className="fixed top-0 left-0 z-50 p-3 sm:p-4 md:p-6 lg:p-8">
-      {/* Name and Work/Education Info */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -51,7 +50,6 @@ export function SocialHeader() {
         </div>
       </motion.div>
 
-      {/* Social Links - Terminal/Console Style */}
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
@@ -90,7 +88,6 @@ export function SocialHeader() {
         ))}
       </motion.div>
 
-      {/* Contact Me Button */}
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
