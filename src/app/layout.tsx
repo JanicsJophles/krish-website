@@ -31,8 +31,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={playfairDisplay.variable}>
       <body className={`${inter.className} bg-black text-white`}>
-        <div className="min-h-screen flex flex-col">
-          <main className="flex-grow">
+        <div className="h-screen flex flex-col overflow-visible">
+          <main className="flex-grow overflow-visible">
             {children}
           </main>
         </div>

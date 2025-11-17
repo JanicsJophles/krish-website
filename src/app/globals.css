@@ -127,14 +127,16 @@
     -webkit-tap-highlight-color: transparent;
   }
   
-  /* Improve scrolling on mobile */
+  /* Prevent scrolling */
   html {
-    -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth;
+    overflow: hidden;
+    height: 100%;
   }
   
   /* Better text rendering on mobile */
   body {
+    overflow: hidden;
+    height: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
