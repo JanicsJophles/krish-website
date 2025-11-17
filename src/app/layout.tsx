@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Playfair_Display } from "next/font/google";
 import "./globals.css";
-import Footer from "@/components/Footer";
-import { Providers } from "@/components/Providers";
-import Navigation from "@/components/Navigation";
 
 const inter = Inter({ subsets: ["latin"] });
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+});
 
 export const viewport = {
   width: 'device-width',
@@ -25,17 +29,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} transition-colors duration-200`}>
-        <Providers>
-          <div className="min-h-screen flex flex-col">
-            <Navigation />
-            <main className="flex-grow pt-16">
-              {children}
-            </main>
-            <Footer />
-          </div>
-        </Providers>
+    <html lang="en" className={playfairDisplay.variable}>
+      <body className={`${inter.className} bg-black text-white`}>
+        <div className="min-h-screen flex flex-col">
+          <main className="flex-grow">
+            {children}
+          </main>
+        </div>
       </body>
     </html>
   );

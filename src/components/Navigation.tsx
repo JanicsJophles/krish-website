@@ -1,7 +1,6 @@
 'use client';
 
 import Link from "next/link";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -32,12 +31,19 @@ export default function Navigation() {
   };
 
   return (
-    <nav className="fixed top-0 w-full bg-background/80 backdrop-blur-sm z-50 py-4 border-b border-border">
+    <nav className="fixed top-0 w-full bg-black z-50 py-4">
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center">
+          <div className="flex flex-col">
+            <Link href="/" className="text-white font-medium">
+              KrishVijayvergia
+            </Link>
+            <span className="text-gray-400 text-xs">• Software Engineer</span>
+          </div>
+
           <motion.button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden p-2"
+            className="lg:hidden p-2 text-white"
             aria-label="Toggle menu"
             whileTap={{ scale: 0.95 }}
           >
@@ -61,13 +67,11 @@ export default function Navigation() {
           </motion.button>
 
           <ul className="hidden lg:flex space-x-8">
-            <li><Link href="/" className="hover:text-foreground transition-colors">Home</Link></li>
-            <li><Link href="/experiences" className="hover:text-foreground transition-colors">Experiences</Link></li>
-            <li><Link href="/projects" className="hover:text-foreground transition-colors">Projects</Link></li>
-            <li><Link href="/contact" className="hover:text-foreground transition-colors">Contact</Link></li>
-            <li><Link href="/wordle" className="hover:text-foreground transition-colors">Wordle</Link></li>
+            <li><Link href="/experiences" className="text-gray-400 hover:text-white transition-colors"><span className="text-gray-400">01</span> <span className="text-white">Experiences</span></Link></li>
+            <li><Link href="/projects" className="text-gray-400 hover:text-white transition-colors"><span className="text-gray-400">02</span> <span className="text-white">Projects</span></Link></li>
+            <li><Link href="/contact" className="text-gray-400 hover:text-white transition-colors"><span className="text-gray-400">03</span> <span className="text-white">Contact</span></Link></li>
+            <li><Link href="/wordle" className="text-gray-400 hover:text-white transition-colors"><span className="text-gray-400">04</span> <span className="text-white">Wordle</span></Link></li>
           </ul>
-          <ThemeToggle />
         </div>
 
         <AnimatePresence>
@@ -80,11 +84,10 @@ export default function Navigation() {
               variants={menuVariants}
             >
               <ul className="pt-4 pb-2 space-y-4">
-                <li><Link href="/" onClick={handleLinkClick} className="block hover:text-foreground transition-colors">Home</Link></li>
-                <li><Link href="/experiences" onClick={handleLinkClick} className="block hover:text-foreground transition-colors">Experiences</Link></li>
-                <li><Link href="/projects" onClick={handleLinkClick} className="block hover:text-foreground transition-colors">Projects</Link></li>
-                <li><Link href="/contact" onClick={handleLinkClick} className="block hover:text-foreground transition-colors">Contact</Link></li>
-                <li><Link href="/wordle" onClick={handleLinkClick} className="block hover:text-foreground transition-colors">Wordle</Link></li>
+                <li><Link href="/experiences" onClick={handleLinkClick} className="block text-gray-400 hover:text-white transition-colors"><span className="text-gray-400">01</span> <span className="text-white">Experiences</span></Link></li>
+                <li><Link href="/projects" onClick={handleLinkClick} className="block text-gray-400 hover:text-white transition-colors"><span className="text-gray-400">02</span> <span className="text-white">Projects</span></Link></li>
+                <li><Link href="/contact" onClick={handleLinkClick} className="block text-gray-400 hover:text-white transition-colors"><span className="text-gray-400">03</span> <span className="text-white">Contact</span></Link></li>
+                <li><Link href="/wordle" onClick={handleLinkClick} className="block text-gray-400 hover:text-white transition-colors"><span className="text-gray-400">04</span> <span className="text-white">Wordle</span></Link></li>
               </ul>
             </motion.div>
           )}

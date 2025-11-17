@@ -12,7 +12,7 @@ export const WordleGrid = ({ guesses, currentGuess, word, gameState, currentRow 
   const getLetterClassName = (letter: string, index: number, guess: string, rowIndex: number) => {
     const baseClasses = "w-[3.25rem] h-[3.25rem] sm:w-16 sm:h-16 border-2 flex items-center justify-center text-xl sm:text-2xl font-bold uppercase";
     
-    if (!letter) return `${baseClasses} border-border`;
+    if (!letter) return `${baseClasses} border-white`;
     
     if (gameState === 'won' && guesses[rowIndex] === word) {
       return `${baseClasses} border-green-500 bg-green-500 text-white`;
@@ -55,12 +55,12 @@ export const WordleGrid = ({ guesses, currentGuess, word, gameState, currentRow 
 
             const bgColor = rowIndex < currentRow 
               ? getLetterClassName(letter, colIndex, guesses[rowIndex], rowIndex)
-              : 'bg-background';
+              : 'bg-black';
 
             return (
               <div
                 key={colIndex}
-                className={`w-[3.25rem] h-[3.25rem] sm:w-16 sm:h-16 border-2 border-border 
+                className={`w-[3.25rem] h-[3.25rem] sm:w-16 sm:h-16 border-2 border-white 
                   flex items-center justify-center text-xl sm:text-2xl font-bold rounded-lg
                   transition-all duration-300 ${bgColor}
                   ${letter ? 'scale-105' : 'scale-100'}`}

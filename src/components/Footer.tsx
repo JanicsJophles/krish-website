@@ -23,7 +23,7 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="w-full py-8 border-t border-border">
+    <footer className="w-full py-8 bg-black">
       <div className="container mx-auto px-4">
         <div className="flex justify-center items-center space-x-6">
           {socialLinks.map((link) => (
@@ -32,7 +32,7 @@ export default function Footer() {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="text-gray-400 hover:text-white transition-colors"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -41,7 +41,7 @@ export default function Footer() {
             </motion.a>
           ))}
         </div>
-        <p className="text-center text-sm text-muted-foreground mt-4">
+        <p className="text-center text-sm text-gray-400 mt-4">
           © {new Date().getFullYear()} Krish Vijayvergia. All rights reserved.
         </p>
       </div>

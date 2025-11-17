@@ -1,14 +1,10 @@
 'use client';
 
-import AnimatedSection from '@/components/AnimatedSection';
 import { motion } from 'framer-motion';
 import { FaBriefcase, FaRunning, FaUsers, FaHandsHelping } from 'react-icons/fa';
 import { IconType } from 'react-icons';
 import { useState } from 'react';
 import React from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 
 enum ExperienceType {
   WORK = 'Work',
@@ -178,101 +174,87 @@ export default function Experiences() {
   );
 
   return (
-    <section className="min-h-screen py-12 sm:py-20">
-      <AnimatedSection className="container mx-auto px-4">
-        <h2 className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12 text-center">
-          <span className="text-foreground">Experience Timeline</span>
+    <section className="min-h-screen py-12 sm:py-16 md:py-20 bg-black text-white">
+      <div className="container mx-auto px-4 sm:px-6">
+        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl mb-6 sm:mb-8 md:mb-12 text-center">
+          Experience Timeline
         </h2>
 
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6 sm:mb-8 px-1">
-          <FilterButton
-            type="ALL"
-            selected={selectedType === 'ALL'}
+        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 md:gap-3 mb-6 sm:mb-8 px-1">
+          <button
             onClick={() => setSelectedType('ALL')}
-          />
+            className={`border-2 border-white px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm uppercase transition-colors touch-manipulation ${
+              selectedType === 'ALL' 
+                ? 'bg-white text-black' 
+                : 'hover:bg-white hover:text-black'
+            }`}
+          >
+            ALL
+          </button>
           {Object.values(ExperienceType).map(type => (
-            <FilterButton
+            <button
               key={type}
-              type={type}
-              selected={selectedType === type}
               onClick={() => setSelectedType(type)}
-              icon={typeIcons[type]}
-            />
+              className={`flex items-center gap-1.5 sm:gap-2 border-2 border-white px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm uppercase transition-colors touch-manipulation ${
+                selectedType === type 
+                  ? 'bg-white text-black' 
+                  : 'hover:bg-white hover:text-black'
+              }`}
+            >
+              {React.createElement(typeIcons[type], { size: 12 })}
+              {type}
+            </button>
           ))}
         </div>
         
-        <div className="max-w-4xl mx-auto pl-4 sm:pl-0">
+        <div className="max-w-4xl mx-auto pl-3 sm:pl-4 md:pl-0">
           {filteredExperiences.map((experience, index) => (
             <motion.div 
               key={index}
-              className="relative pl-6 sm:pl-8 pb-8 sm:pb-12 border-l-2 border-border last:border-l-0"
+              className="relative pl-5 sm:pl-6 md:pl-8 pb-6 sm:pb-8 md:pb-12 border-l-2 border-white last:border-l-0"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3, delay: index * 0.1 }}
             >
-              <div className="absolute left-[-14px] sm:left-[-16px] top-0 w-7 h-7 sm:w-8 sm:h-8 bg-foreground rounded-full flex items-center justify-center text-background">
-                {React.createElement(typeIcons[experience.type], { size: 14 })}
+              <div className="absolute left-[-12px] sm:left-[-14px] md:left-[-16px] top-0 w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 bg-white rounded-full flex items-center justify-center text-black flex-shrink-0">
+                {React.createElement(typeIcons[experience.type], { size: 12 })}
               </div>
               
-              <Card className="ml-2 sm:ml-4 hover:shadow-lg transition-shadow">
-                <CardContent className="p-4 sm:p-6">
-                  <h3 className="text-xl sm:text-2xl font-semibold mb-1">{experience.title}</h3>
-                  <div className="flex flex-wrap gap-2 mb-3">
-                    <Badge variant="secondary" className="flex items-center gap-1 sm:gap-2">
-                      {React.createElement(typeIcons[experience.type], { size: 12 })}
-                      {experience.role}
-                    </Badge>
-                    <Badge variant="outline">
-                      {experience.date}
-                    </Badge>
-                  </div>
-                  
-                  <div className={`overflow-hidden transition-all duration-300 ${isExpanded[index] ? 'max-h-[1000px]' : 'max-h-[100px]'}`}>
-                    <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                      {experience.points.map((point, pointIndex) => (
-                        <li key={pointIndex} className="text-sm">
-                          <span className="break-words">{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  
-                  {experience.points.length > 2 && (
-                    <Button
-                      variant="ghost"
-                      onClick={() => setIsExpanded(prev => ({ ...prev, [index]: !prev[index] }))}
-                      className="mt-4 p-0 h-auto text-sm font-medium"
-                    >
-                      {isExpanded[index] ? 'Show less' : 'Show more'}
-                    </Button>
-                  )}
-                </CardContent>
-              </Card>
+              <div className="ml-1 sm:ml-2 md:ml-4 border-2 border-white p-3 sm:p-4 md:p-6 bg-black">
+                <h3 className="text-lg sm:text-xl md:text-2xl font-semibold mb-1 text-white">{experience.title}</h3>
+                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 sm:mb-3">
+                  <span className="flex items-center gap-1 sm:gap-2 border-2 border-white px-2 py-1 text-[10px] sm:text-xs uppercase font-mono">
+                    {React.createElement(typeIcons[experience.type], { size: 10 })}
+                    {experience.role}
+                  </span>
+                  <span className="border-2 border-white px-2 py-1 text-[10px] sm:text-xs uppercase font-mono">
+                    {experience.date}
+                  </span>
+                </div>
+                
+                <div className={`overflow-hidden transition-all duration-300 ${isExpanded[index] ? 'max-h-[1000px]' : 'max-h-[80px] sm:max-h-[100px]'}`}>
+                  <ul className="list-disc list-inside space-y-1 sm:space-y-2 text-gray-400">
+                    {experience.points.map((point, pointIndex) => (
+                      <li key={pointIndex} className="text-xs sm:text-sm">
+                        <span className="break-words">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                
+                {experience.points.length > 2 && (
+                  <button
+                    onClick={() => setIsExpanded(prev => ({ ...prev, [index]: !prev[index] }))}
+                    className="mt-3 sm:mt-4 border-2 border-white px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm uppercase transition-colors hover:bg-white hover:text-black touch-manipulation font-mono"
+                  >
+                    {isExpanded[index] ? 'show less' : 'show more'}
+                  </button>
+                )}
+              </div>
             </motion.div>
           ))}
         </div>
-      </AnimatedSection>
+      </div>
     </section>
   );
 }
-
-interface FilterButtonProps {
-  type: ExperienceType | 'ALL';
-  selected: boolean;
-  onClick: () => void;
-  icon?: IconType;
-}
-
-function FilterButton({ type, selected, onClick, icon }: FilterButtonProps) {
-  return (
-    <Button
-      onClick={onClick}
-      variant={selected ? "default" : "outline"}
-      size="sm"
-      className="flex items-center gap-1.5 sm:gap-2"
-    >
-      {icon && React.createElement(icon, { size: 14 })}
-      {type}
-    </Button>
-  );
-} 
