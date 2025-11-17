@@ -1,5 +1,4 @@
 import { AnimatedAsciiArt } from '@/components/AnimatedAsciiArt';
-import { PhoneModel } from '@/components/PhoneModel';
 import { SocialHeader } from '@/components/SocialHeader';
 
 export default function Home() {
@@ -28,10 +27,6 @@ export default function Home() {
             </div>
           </div>
           
-          {/* 3D Model (Foreground) */}
-          <div className="relative z-10 h-full w-full flex items-center justify-center" style={{ paddingTop: '6rem' }}>
-            <PhoneModel />
-          </div>
         </div>
       </div>
     </main>
