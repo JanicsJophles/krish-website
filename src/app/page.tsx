@@ -1,29 +1,44 @@
-import { AnimatedAsciiArt } from '@/components/AnimatedAsciiArt';
+import Link from 'next/link';
+import { contact } from '@/lib/portfolio-content';
+import ProjectShowcase from '@/components/ProjectShowcase';
+import { AsciiGlobe } from '@/components/AsciiGlobe';
 import { SocialHeader } from '@/components/SocialHeader';
+import HomelabMap from '@/components/HomelabMap';
+import NowPlaying from '@/components/NowPlaying';
 
 export default function Home() {
   return (
-    <main className="flex h-screen flex-col overflow-visible">
+    <div id="top" className="portfolio">
+      <a className="skip-link" href="#main">Skip to content</a>
       <SocialHeader />
-      
-      <div className="grid flex-1 grid-cols-1 md:grid-cols-5 h-full overflow-visible">
-        
-        <div className="flex flex-col justify-center sm:justify-end p-6 sm:p-8 md:p-12 md:col-span-2 pt-24 sm:pt-28 md:pt-0 overflow-hidden">
-          <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl !leading-tight">
-            Where <em className="italic">code</em> meets creativity,
-            transforming vision into digital reality.
-          </h1>
-        </div>
-
-        <div className="hidden md:relative md:flex items-center justify-center md:col-span-3 h-full overflow-visible">
-          <div className="absolute top-0 bottom-0 left-0 right-0 z-0 flex items-center justify-center overflow-visible" style={{ paddingTop: '6rem', paddingLeft: '4rem', paddingRight: '4rem' }}>
-            <div className="overflow-visible" style={{ transform: 'scale(1.5)', transformOrigin: 'center' }}>
-              <AnimatedAsciiArt />
+      <main id="main">
+        <section className="portfolio-hero" aria-labelledby="intro-title">
+          <div className="hero-intro">
+            <h1 id="intro-title">Krish<br />Vijayvergia<span className="name-period">.</span></h1>
+            <div className="hero-bio">
+              <p>Software engineer at <span className="current-company">Quacito</span>.</p>
+              <p>I create tools to make my work more efficient, so I can be more lazy.</p>
             </div>
+            <a href="#work" className="explore-link">Explore my work <span aria-hidden="true">↓</span></a>
           </div>
-          
-        </div>
-      </div>
-    </main>
+          <AsciiGlobe />
+        </section>
+
+        <HomelabMap />
+        <NowPlaying />
+
+        <ProjectShowcase />
+
+        <section id="about" className="about-section" aria-labelledby="about-title">
+          <h2 id="about-title">Still curious.</h2>
+          <div className="about-copy"><p>I’m Krish, a CS student at UT Austin and software engineer at Quacito. I build employee engagement software and offline-first field-sales tools, and I’m the founder and sole engineer behind RackMind.</p><p>My projects connect AI to the things it can actually do: manage servers, understand screen recordings, automate native apps, and ship code. Most of that starts autonomously, on my homelab, while I’m on the beach prompting from my phone 10,000 miles away.</p><Link href="/experiences">More about my experience <span aria-hidden="true">↗</span></Link></div>
+        </section>
+      </main>
+      <footer className="portfolio-footer">
+        <p>Built with curiosity.<br /><span>Served from my homelab in Austin.</span></p>
+        <nav aria-label="Social links"><a href={`mailto:${contact.email}`}>Email ↗</a><a href="https://github.com/JanicsJophles" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/krishvijayvergia" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://www.strava.com/athletes/86482587" target="_blank" rel="noopener noreferrer">Strava ↗</a></nav>
+        <a href="#top" className="back-top" aria-label="Back to top">↑</a>
+      </footer>
+    </div>
   );
 }

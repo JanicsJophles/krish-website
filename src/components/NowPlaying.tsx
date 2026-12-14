@@ -1,126 +1,56 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { FaMusic, FaSpinner } from 'react-icons/fa';
+import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 
-interface Track {
-  name: string;
-  artist: string;
-  album: string;
-  image: string;
-  url: string;
-}
-
-interface NowPlayingData {
+interface ListeningData {
   isPlaying: boolean;
-  track: Track;
+  profileUrl: string;
+  track: { name: string; artist: string; album: string; image: string; url: string } | null;
 }
 
 export default function NowPlaying() {
-  const [data, setData] = useState<NowPlayingData | null>(null);
+  const [data, setData] = useState<ListeningData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const fetchNowPlaying = async () => {
-    try {
-      const response = await fetch('/api/lastfm');
-      if (!response.ok) throw new Error('Failed to fetch');
-      const data = await response.json();
-      setData(data);
-      setError(null);
-    } catch (err) {
-      console.error(err);
-      setError('Failed to load track data');
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [failed, setFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const retryFetch = useCallback(() => setRetry(value => value + 1), []);
 
   useEffect(() => {
-    fetchNowPlaying();
-    const interval = setInterval(fetchNowPlaying, 30000);
-    return () => clearInterval(interval);
-  }, []);
+    const controller = new AbortController();
+    let pending = false;
+    const update = async () => {
+      if (pending || document.hidden) return;
+      pending = true;
+      try {
+        const response = await fetch('/api/lastfm', { signal: controller.signal });
+        if (!response.ok) throw new Error('Unavailable');
+        const result: ListeningData = await response.json();
+        if (!controller.signal.aborted) { setData(result); setFailed(false); }
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      } finally {
+        pending = false;
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    };
+    update();
+    const timer = window.setInterval(update, 30000);
+    document.addEventListener('visibilitychange', update);
+    return () => { controller.abort(); window.clearInterval(timer); document.removeEventListener('visibilitychange', update); };
+  }, [retry]);
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center p-4">
-        <div className="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center">
-          <FaSpinner className="animate-spin text-white text-xl" />
-        </div>
-      </div>
-    );
-  }
-
-  if (error || !data) {
-    return null;
-  }
-
+  const playing = Boolean(data?.isPlaying && !failed);
   return (
-    <div className="flex items-start space-x-4">
-      {data.track.image ? (
-        <div className="relative w-16 h-16 flex-shrink-0">
-          <motion.div
-            animate={{ rotate: data.isPlaying ? 360 : 0 }}
-            transition={data.isPlaying ? {
-              duration: 3,
-              repeat: Infinity,
-              ease: "linear"
-            } : {
-              duration: 0.5
-            }}
-            className="w-full h-full rounded-full overflow-hidden border-2 border-white"
-          >
-            <Image
-              src={data.track.image}
-              alt={`${data.track.album} album art`}
-              className="w-full h-full object-cover"
-              width={64}
-              height={64}
-            />
-          </motion.div>
-          <div className="absolute top-1/2 left-1/2 w-3 h-3 bg-black border border-white rounded-full transform -translate-x-1/2 -translate-y-1/2 z-20" />
-        </div>
-      ) : (
-        <div className="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center flex-shrink-0">
-          <FaMusic className="text-gray-400 text-xl" />
-        </div>
-      )}
-      
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center space-x-2">
-          {data.isPlaying && (
-            <span className="flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-white opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
-            </span>
-          )}
-          <p className="text-xs text-gray-400 text-left">
-            {data.isPlaying ? 'Now playing' : 'Last played track'}
-          </p>
-        </div>
-        
-        <a
-          href={data.track.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:underline"
-        >
-          <h3 className="text-sm font-medium text-white truncate text-left">
-            {data.track.name}
-          </h3>
+    <aside className="listening" aria-label="Listening on Last.fm" aria-busy={loading}>
+      <div className="listening-intro"><span className={`ascii-equalizer ${playing ? 'is-playing' : ''}`} aria-hidden="true">{[0,1,2,3,4].map(bar=><i key={bar} style={{animationDelay:`${bar * -.19}s`}} />)}</span><span>{loading ? 'Tuning in…' : failed ? 'Last.fm is unavailable' : playing ? 'On repeat, right now.' : 'Last on the speakers.'}</span></div>
+      {data?.track && !failed ? (
+        <a href={data.track.url} target="_blank" rel="noopener noreferrer" className="listening-track">
+          {data.track.image && <Image src={data.track.image} width={52} height={52} alt="" className="listening-cover" />}
+          <span><strong>{data.track.name}</strong><span>{data.track.artist}{data.track.album ? ` / ${data.track.album}` : ''}</span></span><span className="listening-arrow" aria-hidden="true">↗</span>
         </a>
-        
-        <p className="text-sm text-gray-400 truncate text-left">
-          {data.track.artist}
-        </p>
-        
-        <p className="text-xs text-gray-400 truncate text-left">
-          {data.track.album}
-        </p>
-      </div>
-    </div>
+      ) : <p className="listening-empty">{loading ? 'Checking what’s on my speakers.' : failed ? 'The music can wait. The lab keeps going.' : 'No recent tracks to share yet.'}</p>}
+      <div className="listening-source"><a href="https://www.last.fm/user/krishanator" target="_blank" rel="noopener noreferrer">krishanator on Last.fm ↗</a>{failed && <button onClick={retryFetch}>Retry</button>}</div>
+    </aside>
   );
-} 
+}
