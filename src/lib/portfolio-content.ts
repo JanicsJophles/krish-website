@@ -1,90 +1,52 @@
-// Professional details supplied in myresumekrish.pdf, October 2026.
+// Condensed from notes/resume-2026-12-14.tex (not committed). Keep claims in step with the resume.
 export const contact = {
   email: 'krishv@utexas.edu',
   linkedin: 'https://www.linkedin.com/in/krishvijayvergia',
   github: 'https://github.com/JanicsJophles',
 };
 
-export const projects = [
+export type Role = { company: string; role: string; date: string; url?: string; summary: string };
+export type Project = { name: string; url: string; linkLabel: string | null; summary: string };
+
+/** Newest first. */
+export const work: Role[] = [
   {
-    slug: 'rackmind', title: 'RackMind', glyph: '>_', medium: 'AI / Infrastructure',
-    description: 'Your infrastructure, in plain English. An AI agent for managing Proxmox.',
-    technologies: ['TypeScript', 'MCP', 'Electron', 'SwiftUI', 'Fastify', 'Next.js'],
-    url: 'https://rackmind.ai',
-    points: [
-      'Founded and built the product across six repositories: a CLI, a 27-tool MCP server, Electron and native SwiftUI apps, a Fastify backend, and a Next.js site. Reached approximately 2,900 npm installs without paid marketing.',
-      'Built a Claude tool-use agent with validated inputs, confirmation gates for destructive actions, cancellable streaming, and secret redaction across the Proxmox API and SSH.',
-      'Added host-aware retrieval and 35 fixture-tested infrastructure skills with failure-mode playbooks. Automated an unattended Windows Server 2025 deployment through the Proxmox API for a company moving its .NET hosting in-house.',
-    ],
+    company: 'Quacito', role: 'Software Engineer', date: 'May 2026–Present',
+    summary: 'Sole engineer on DreamPulse, an employee engagement platform managing 2,300+ employee records for national pest-control brands. Also built DREAM Door-to-Door, an offline-first field-sales app that syncs queued sales over unreliable cellular networks.',
   },
   {
-    slug: 'undervid', title: 'Undervid', glyph: '[↗]', medium: 'macOS / Developer tools',
-    description: 'Connect what someone said to exactly what was on their screen.',
-    technologies: ['Swift', 'ScreenCaptureKit', 'TypeScript', 'Node.js', 'MCP'],
-    url: 'https://undervid.rackmind.ai',
-    points: [
-      'Built a macOS app that maps spoken product feedback to its screen context, capturing timestamped, full-resolution frames with content hashes.',
-      'Exposed cited screenshots to Claude Code through a local MCP server, so coding agents can work from the visual context behind feedback.',
-      'Built a botless Zoom ingestion relay with AES-256-GCM encryption at rest, OAuth 2.0 with PKCE device credentials, tenant isolation, and recovery for orphaned meetings.',
-    ],
+    company: 'RackMind', role: 'Founder and sole engineer', date: 'Mar 2026–Present', url: 'https://rackmind.ai',
+    summary: 'A natural-language agent for Proxmox infrastructure, built across six repositories: a CLI, a 27-tool MCP server, Electron and SwiftUI apps, a Fastify backend and a Next.js site. It reached about 2,900 npm installs organically.',
   },
   {
-    slug: 'brain', title: 'Brain', glyph: '(*)', medium: 'iOS / Self-hosted AI',
-    description: 'A personal AI assistant that lives on my own infrastructure.',
-    technologies: ['Swift', 'SwiftUI', 'PostgreSQL', 'Qdrant', 'Fastify', 'Ollama'],
-    url: null,
-    points: [
-      'Built an offline-first iOS client with a self-hosted backend distributed across seven Proxmox containers on a private Tailscale network.',
-      'Implemented a retrieval pipeline that answers questions from personal documents with citations.',
-      'Integrated GitHub and personal services so requests from the iOS app can dispatch coding agents, modify repositories, open pull requests, and report results back.',
-    ],
+    company: 'Saronic Technologies', role: 'Software Engineer, contract via TX Convergent', date: 'Sep 2026–Dec 2026',
+    summary: 'Built a headless NVIDIA Isaac Sim simulator for testing Saronic’s autonomous surface vessels, built for the U.S. Navy. Designed its lockstep, Gym-style Python interface with deterministic 200 Hz physics and a 20 ms closed control loop.',
   },
   {
-    slug: 'swiftplay', title: 'SwiftPlay', glyph: '{⌘}', medium: 'Swift / Automation',
-    description: 'Playwright-style automation for native macOS apps.',
-    technologies: ['Swift', 'Accessibility API', 'CGEvent', 'Homebrew', 'MCP'],
-    url: 'https://github.com/JanicsJophles/swiftplay',
-    points: [
-      'Built an open-source automation framework for native macOS apps using the Accessibility API.',
-      'Supports headless execution on a private virtual display and MCP-based control by AI agents, without an Xcode dependency.',
-    ],
+    company: 'Repackify', role: 'Full-Stack Software Engineer via TX Convergent', date: 'Jan 2026–May 2026',
+    summary: 'Shipped production features for a B2B packaging marketplace, including AI product grading and a RAG support agent, on a 110+ table real-time database with Stripe Connect.',
   },
   {
-    slug: 'fade', title: 'FADE', glyph: '/\\/', medium: 'Research / Paper trading',
-    description: 'Futures research built around execution assumptions that hold up.',
-    technologies: ['TypeScript', 'Next.js', 'Swift', 'Python', 'Interactive Brokers API'],
-    url: null,
-    points: [
-      'Built a futures research and paper-trading platform evaluating 286 strategy configurations across 11 families, with historical replay over 2.7 million bars and reproducible trade ledgers.',
-      'Engineered broker execution with recovery gates, partial-fill accounting, and commission reconciliation that tracks unresolved fees explicitly.',
-      'Found that four months of strong backtests depended on an unobtainable midpoint fill. Reworked validation around held-out event segments and simulated ten-second execution latency to reject impossible fill assumptions.',
-    ],
+    company: 'AltHQ', role: 'Mobile Software Engineer Intern', date: 'May 2024–Aug 2024',
+    summary: 'Independently shipped an iOS and Android MVP to the App Store in under three months, at feature parity with the existing web platform.',
   },
 ];
 
-export const experiences = [
+export const projects: Project[] = [
   {
-    title: 'Quacito LLC', role: 'Software Engineer', date: 'May 2026 – Present', location: 'Remote',
-    summary: 'Employee engagement and offline-first field sales.',
-    points: [
-      'Sole engineer on DreamPulse, an employee engagement platform managing 2,300+ employee records for national pest-control brands, including HomeTeam Pest Defense and Fox Pest.',
-      'Built a pipeline that scores employee check-ins for sentiment and flight risk, escalates alerts through leadership, and reconciles delivery events to prevent duplicate notifications.',
-      'Built DREAM Door-to-Door, an offline-first field-sales app designed to close sales in 60–90 seconds on unreliable cellular connections. A durable outbox and idempotent replay safely synchronize queued transactions.',
-    ],
+    name: 'Atlas', url: 'https://atlas.rackmind.ai', linkLabel: 'atlas.rackmind.ai',
+    summary: 'A self-hosted AI operating system for running startups. One assistant across web, CLI, iOS, macOS, Chrome and TV reads a team’s chats, email, meetings, code and docs into a knowledge graph, answers with citations, and hands work to coding agents that open reviewed pull requests.',
   },
   {
-    title: 'RackMind', role: 'Founder & Sole Engineer', date: 'Jan 2025 – Present', location: 'Remote',
-    summary: 'Natural-language infrastructure management, from CLI to native apps.',
-    points: projects[0].points,
+    name: 'Undervid', url: 'https://undervid.rackmind.ai', linkLabel: 'undervid.rackmind.ai',
+    summary: 'A macOS app that links spoken product feedback to timestamped screen captures and gives Claude Code the cited screenshots through a local MCP server. It includes a botless Zoom ingestion relay with encryption and tenant isolation.',
   },
   {
-    title: 'Repackify', role: 'Full-Stack Software Engineer · TX Convergent', date: 'Jan 2026 – May 2026', location: 'Austin, TX',
-    summary: 'Production software for a B2B packaging marketplace.',
-    points: ['Shipped AI product grading and a retrieval-augmented support agent across a 110+ table real-time database with Stripe Connect payments.'],
+    name: 'FADE', url: '', linkLabel: null,
+    summary: 'A futures research and paper-trading platform that evaluates 286 strategy configurations across 11 families over 2.7M historical bars, with reproducible trade ledgers. Simulated execution latency and commission reconciliation keep results from counting impossible fills or hiding fees.',
   },
   {
-    title: 'AltHQ', role: 'Mobile Software Engineer Intern', date: 'May 2024 – Aug 2024', location: 'Remote',
-    summary: 'From zero to a shipped mobile MVP in under three months.',
-    points: ['Solo-shipped the iOS and Android MVP from zero to the App Store in under three months, reaching full feature parity with the existing web platform.'],
+    name: 'SwiftPlay', url: 'https://github.com/JanicsJophles/swiftplay', linkLabel: 'GitHub',
+    summary: 'Open-source, Playwright-style automation for native macOS apps.',
   },
 ];

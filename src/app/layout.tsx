@@ -21,7 +21,7 @@ export const viewport = {
 
 export const metadata: Metadata = {
   title: "Krish Vijayvergia",
-  description: "Krish Vijayvergia — software engineer at Quacito, CS student at UT Austin, and founder of RackMind. AI tools, native apps, and self-hosted infrastructure.",
+  description: "Krish Vijayvergia, software engineer at Quacito and founder of RackMind. Work history and selected projects.",
 };
 
 export default function RootLayout({

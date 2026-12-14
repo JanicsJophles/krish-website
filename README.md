@@ -62,8 +62,7 @@ systemctl restart krish-website
 Run these commands inside CT 103 from `/opt/krish-website`. Use
 `rackmind --server atlas exec 'pct exec 103 -- ...'` for remote administration.
 Build before restarting; retain the previous standalone directory for rollback.
-The runtime environment belongs in root-readable `/etc/krish-website.env`;
-`NEXT_PUBLIC_API_BASE_URL` must also be supplied at build time.
+The runtime environment, if any, belongs in root-readable `/etc/krish-website.env`.
 Never commit environment values or tunnel credentials.
 
 As of October 5, 2026, the service has passed its Linux production build and
@@ -81,49 +80,27 @@ These old targets are preserved as `netlify-rollback.krishanator.com` and
 CNAME records pointing to the tunnel. Keep the Netlify project for rollback.
 Other DNS records remain unchanged.
 
-Existing limitations: the contact API only logs submissions and does not send
-email; the YouTube conversion page depends on a separate Python service.
 Remaining dependency audit findings include build tooling and Next.js's bundled
 PostCSS; compatible fixes were applied without a major framework/CSS migration.
 
-## Portfolio preview: homelab map and listening
+## Simplified portfolio (December 2026)
 
-The interactive map is a schematic, not a live network monitor. City scenes are
-procedural geometry in `src/lib/homelab-scene.ts`; only curated host names and
-service descriptions are sent to the client. Photos are references for the
-geometry, not bundled public assets. `HomelabMap` provides city focus, pointer
-rotation, keyboard-accessible rotation buttons, voxel/ASCII rendering, and pause.
-Reduced motion starts the map paused; offscreen rendering is suspended.
+The site is one page: hero with the spinning ASCII globe, Work, Projects, and a
+footer with GitHub, LinkedIn and email. Copy lives in `src/lib/portfolio-content.ts`
+and is condensed from the December 2026 resume. The globe (`src/components/AsciiGlobe.tsx`,
+`src/lib/globe.ts`, land mask `src/lib/earth-land.json` rasterized from
+[Natural Earth 110m](https://github.com/datasets/geo-boundaries-world-110m), public
+domain) rotates on its own, pauses offscreen, and draws a single still frame
+under `prefers-reduced-motion`.
 
-`/api/lastfm` reads `LASTFM_API_KEY` only on the server and returns the public
-listening activity for `krishanator`. Local credentials belong in the ignored
-`.env.local`. See the [Last.fm recent-tracks API](https://www.last.fm/api/show/user.getRecentTracks).
-The widget distinguishes currently playing, last played, empty, and unavailable
-states. It refreshes every 30 seconds while the page is visible.
+The homelab map, Last.fm widget, and the experiences, projects, contact, wordle
+and youtube-mp3 pages were removed, with their API routes and the Python service.
+The old page URLs redirect to `/` (see `next.config.js`). `LASTFM_API_KEY` and
+`NEXT_PUBLIC_API_BASE_URL` are no longer read.
 
-Check behavior with `node --test tests/portfolio.test.cjs` and `npm run build`.
+Check with `npm test`, `npm run lint` and `npm run build`.
 For a local standalone preview after copying static/public files as above:
 
 ```sh
-PORT=3100 HOSTNAME=127.0.0.1 node --env-file=.env.local .next/standalone/server.js
+PORT=3100 HOSTNAME=127.0.0.1 node .next/standalone/server.js
 ```
-
-The current portfolio redesign was deployed to Atlas on October 6, 2026.
-Active release: `/opt/krish-website-release-20261006`, linked from
-`/opt/krish-website`. Previous deployment retained at
-`/opt/krish-website-backup-20261006` for rollback. Linux build and all eight
-tests passed; public HTTPS, JavaScript assets, Last.fm, www redirect, and
-inline project redirect were verified after cutover.
-
-The hero globe shows **three existing homelabs** (San Antonio ×2, Austin ×1)
-and seven planned cities: **San Francisco, NYC, Seattle, Bombay, New Delhi,
-Zurich, and Valencia**, per the owner's October 2026 update. Green pulses
-indicate existing locations, not live health checks. Yellow dots and dashed
-great-circle links indicate plans. Austin is the visual hub for the shared-network
-concept; these arcs do not claim active connections. All markers are city-level.
-Add future locations to `src/lib/globe.ts` with explicit existing/planned status.
-The local 1-degree land mask in `src/lib/earth-land.json` was rasterized from
-[Natural Earth 110m geography](https://github.com/datasets/geo-boundaries-world-110m)
-(public domain). It is bundled locally; no map provider, token, or runtime map
-request is needed. The globe supports city focus, drag, rotation buttons, reset,
-pause, reduced motion, and offscreen suspension.

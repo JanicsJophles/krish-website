@@ -1,10 +1,8 @@
-import Link from 'next/link';
-import { contact } from '@/lib/portfolio-content';
-import ProjectShowcase from '@/components/ProjectShowcase';
 import { AsciiGlobe } from '@/components/AsciiGlobe';
 import { SocialHeader } from '@/components/SocialHeader';
-import HomelabMap from '@/components/HomelabMap';
-import NowPlaying from '@/components/NowPlaying';
+import { contact, projects, work } from '@/lib/portfolio-content';
+
+const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 export default function Home() {
   return (
@@ -19,25 +17,47 @@ export default function Home() {
               <p>Software engineer at <span className="current-company">Quacito</span>.</p>
               <p>I create tools to make my work more efficient, so I can be more lazy.</p>
             </div>
-            <a href="#work" className="explore-link">Explore my work <span aria-hidden="true">↓</span></a>
           </div>
-          <AsciiGlobe />
+          <div className="globe"><AsciiGlobe /></div>
         </section>
 
-        <HomelabMap />
-        <NowPlaying />
+        <section id="work" className="entries-section" aria-labelledby="work-title">
+          <h2 id="work-title">Work</h2>
+          <ol className="entries">
+            {work.map(item => (
+              <li className="entry" key={item.company}>
+                <p className="entry-meta">{item.date}</p>
+                <div>
+                  <h3>{item.url ? <a href={item.url} {...external}>{item.company} <span aria-hidden="true">↗</span></a> : item.company}</h3>
+                  <p className="entry-role">{item.role}</p>
+                  <p className="entry-summary">{item.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-        <ProjectShowcase />
-
-        <section id="about" className="about-section" aria-labelledby="about-title">
-          <h2 id="about-title">Still curious.</h2>
-          <div className="about-copy"><p>I’m Krish, a CS student at UT Austin and software engineer at Quacito. I build employee engagement software and offline-first field-sales tools, and I’m the founder and sole engineer behind RackMind.</p><p>My projects connect AI to the things it can actually do: manage servers, understand screen recordings, automate native apps, and ship code. Most of that starts autonomously, on my homelab, while I’m on the beach prompting from my phone 10,000 miles away.</p><Link href="/experiences">More about my experience <span aria-hidden="true">↗</span></Link></div>
+        <section id="projects" className="entries-section" aria-labelledby="projects-title">
+          <h2 id="projects-title">Projects</h2>
+          <ul className="entries">
+            {projects.map(item => (
+              <li className="entry" key={item.name}>
+                <p className="entry-meta">{item.linkLabel ? <a href={item.url} {...external}>{item.linkLabel} <span aria-hidden="true">↗</span></a> : null}</p>
+                <div>
+                  <h3>{item.name}</h3>
+                  <p className="entry-summary">{item.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
       <footer className="portfolio-footer">
-        <p>Built with curiosity.<br /><span>Served from my homelab in Austin.</span></p>
-        <nav aria-label="Social links"><a href={`mailto:${contact.email}`}>Email ↗</a><a href="https://github.com/JanicsJophles" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/krishvijayvergia" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://www.strava.com/athletes/86482587" target="_blank" rel="noopener noreferrer">Strava ↗</a></nav>
-        <a href="#top" className="back-top" aria-label="Back to top">↑</a>
+        <nav aria-label="Contact links">
+          <a href={contact.github} {...external}>GitHub <span aria-hidden="true">↗</span></a>
+          <a href={contact.linkedin} {...external}>LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </nav>
       </footer>
     </div>
   );
