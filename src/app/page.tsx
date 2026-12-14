@@ -1,29 +1,64 @@
-import { AnimatedAsciiArt } from '@/components/AnimatedAsciiArt';
+import { AsciiGlobe } from '@/components/AsciiGlobe';
 import { SocialHeader } from '@/components/SocialHeader';
+import { contact, projects, work } from '@/lib/portfolio-content';
+
+const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 export default function Home() {
   return (
-    <main className="flex h-screen flex-col overflow-visible">
+    <div id="top" className="portfolio">
+      <a className="skip-link" href="#main">Skip to content</a>
       <SocialHeader />
-      
-      <div className="grid flex-1 grid-cols-1 md:grid-cols-5 h-full overflow-visible">
-        
-        <div className="flex flex-col justify-center sm:justify-end p-6 sm:p-8 md:p-12 md:col-span-2 pt-24 sm:pt-28 md:pt-0 overflow-hidden">
-          <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl !leading-tight">
-            Where <em className="italic">code</em> meets creativity,
-            transforming vision into digital reality.
-          </h1>
-        </div>
-
-        <div className="hidden md:relative md:flex items-center justify-center md:col-span-3 h-full overflow-visible">
-          <div className="absolute top-0 bottom-0 left-0 right-0 z-0 flex items-center justify-center overflow-visible" style={{ paddingTop: '6rem', paddingLeft: '4rem', paddingRight: '4rem' }}>
-            <div className="overflow-visible" style={{ transform: 'scale(1.5)', transformOrigin: 'center' }}>
-              <AnimatedAsciiArt />
+      <main id="main">
+        <section className="portfolio-hero" aria-labelledby="intro-title">
+          <div className="hero-intro">
+            <h1 id="intro-title">Krish<br />Vijayvergia<span className="name-period">.</span></h1>
+            <div className="hero-bio">
+              <p>Software engineer at <span className="current-company">Quacito</span>.</p>
+              <p>I create tools to make my work more efficient, so I can be more lazy.</p>
             </div>
           </div>
-          
-        </div>
-      </div>
-    </main>
+          <div className="globe"><AsciiGlobe /></div>
+        </section>
+
+        <section id="work" className="entries-section" aria-labelledby="work-title">
+          <h2 id="work-title">Work</h2>
+          <ol className="entries">
+            {work.map(item => (
+              <li className="entry" key={item.company}>
+                <p className="entry-meta">{item.date}</p>
+                <div>
+                  <h3>{item.url ? <a href={item.url} {...external}>{item.company} <span aria-hidden="true">↗</span></a> : item.company}</h3>
+                  <p className="entry-role">{item.role}</p>
+                  <p className="entry-summary">{item.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="projects" className="entries-section" aria-labelledby="projects-title">
+          <h2 id="projects-title">Projects</h2>
+          <ul className="entries">
+            {projects.map(item => (
+              <li className="entry" key={item.name}>
+                <p className="entry-meta">{item.linkLabel ? <a href={item.url} {...external}>{item.linkLabel} <span aria-hidden="true">↗</span></a> : null}</p>
+                <div>
+                  <h3>{item.name}</h3>
+                  <p className="entry-summary">{item.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+      <footer className="portfolio-footer">
+        <nav aria-label="Contact links">
+          <a href={contact.github} {...external}>GitHub <span aria-hidden="true">↗</span></a>
+          <a href={contact.linkedin} {...external}>LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </nav>
+      </footer>
+    </div>
   );
 }
